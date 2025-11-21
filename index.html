@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>VS Code IA Dashboard - Subagents & Nouvelles Fonctionnalités</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Roboto+Mono:wght@300;400;500&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="matrix-bg"></div>
+
+    <!-- Header -->
+    <header class="header">
+      <div class="container">
+        <div class="logo">
+          <span class="neon-text">VS CODE</span>
+          <span class="accent">AI</span>
+        </div>
+        <nav class="nav">
+          <a href="#features" class="nav-link">Fonctionnalités</a>
+          <a href="#subagents" class="nav-link">Subagents</a>
+          <a href="#demo" class="nav-link">Démo</a>
+          <a href="documentation.html" class="nav-link">Documentation</a>
+          <button class="theme-toggle" id="themeToggle">
+            <span class="toggle-icon">🌙</span>
+          </button>
+        </nav>
+        <button class="mobile-menu-btn" id="mobileMenuBtn">☰</button>
+      </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-content">
+          <h1 class="hero-title">
+            <span class="neon-text glow">L'IA Révolutionnaire</span>
+            <br />
+            <span class="gradient-text">dans VS Code</span>
+          </h1>
+          <p class="hero-subtitle">
+            Découvrez les Subagents et les nouvelles fonctionnalités
+            d'intelligence artificielle qui transforment votre expérience de
+            développement
+          </p>
+          <div class="hero-buttons">
+            <button
+              class="btn btn-primary pulse"
+              onclick="window.location.href='#demo'"
+            >
+              Explorez maintenant
+            </button>
+            <button
+              class="btn btn-secondary"
+              onclick="window.location.href='documentation.html'"
+            >
+              Documentation
+            </button>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <div class="code-preview">
+            <div class="code-header">
+              <span class="code-dots"></span>
+              <span class="code-title">subagent.ts</span>
+            </div>
+            <div class="code-content">
+              <span class="code-line"
+                ><span class="keyword">import</span> {
+                <span class="variable">Subagent</span> }
+                <span class="keyword">from</span>
+                <span class="string">'@vscode/ai'</span>;</span
+              >
+              <span class="code-line"></span>
+              <span class="code-line"
+                ><span class="keyword">const</span>
+                <span class="variable">agent</span> =
+                <span class="keyword">new</span>
+                <span class="function">Subagent</span>({</span
+              >
+              <span class="code-line">
+                <span class="property">name</span>:
+                <span class="string">'CodeAnalyzer'</span>,</span
+              >
+              <span class="code-line">
+                <span class="property">capability</span>:
+                <span class="string">'analysis'</span></span
+              >
+              <span class="code-line">});</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="features">
+      <div class="container">
+        <h2 class="section-title neon-text">Nouvelles Fonctionnalités IA</h2>
+        <div class="features-grid">
+          <div class="feature-card">
+            <div class="feature-icon">🤖</div>
+            <h3>Subagents Intelligents</h3>
+            <p>
+              Des agents spécialisés qui travaillent de manière autonome sur des
+              tâches complexes
+            </p>
+            <div class="feature-stats">
+              <span class="stat">95% plus rapide</span>
+            </div>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon">⚡</div>
+            <h3>Génération de Code</h3>
+            <p>
+              Création automatique de code complexe avec une compréhension
+              contextuelle avancée
+            </p>
+            <div class="feature-stats">
+              <span class="stat">10x productivité</span>
+            </div>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon">🔍</div>
+            <h3>Analyse Intelligente</h3>
+            <p>
+              Détection automatique de bugs, optimisations et suggestions
+              d'amélioration
+            </p>
+            <div class="feature-stats">
+              <span class="stat">99% précision</span>
+            </div>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon">💬</div>
+            <h3>Chat Contextuel</h3>
+            <p>
+              Conversations intelligentes avec une compréhension profonde de
+              votre codebase
+            </p>
+            <div class="feature-stats">
+              <span class="stat">24/7 disponible</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Subagents Section -->
+    <section id="subagents" class="subagents">
+      <div class="container">
+        <h2 class="section-title neon-text">Les Subagents en Action</h2>
+        <p class="section-subtitle">
+          Découvrez comment les Subagents révolutionnent le développement avec
+          VS Code
+        </p>
+
+        <div class="subagent-showcase">
+          <div class="subagent-tabs">
+            <button class="tab-btn active" data-tab="analyzer">
+              Code Analyzer
+            </button>
+            <button class="tab-btn" data-tab="generator">Code Generator</button>
+            <button class="tab-btn" data-tab="optimizer">Optimizer</button>
+            <button class="tab-btn" data-tab="tester">Test Writer</button>
+          </div>
+
+          <div class="subagent-content">
+            <div class="tab-content active" id="analyzer">
+              <div class="subagent-demo">
+                <h3>Analyseur de Code Intelligent</h3>
+                <p>
+                  Le Subagent Analyzer examine votre code en profondeur et
+                  identifie automatiquement:
+                </p>
+                <ul class="feature-list">
+                  <li>🐛 Bugs potentiels et erreurs logiques</li>
+                  <li>⚡ Opportunités d'optimisation des performances</li>
+                  <li>🔒 Vulnérabilités de sécurité</li>
+                  <li>📚 Suggestions de documentation</li>
+                </ul>
+                <div class="demo-visual">
+                  <div class="terminal-window">
+                    <div class="terminal-header">
+                      Subagent Analyzer - Résultats
+                    </div>
+                    <div class="terminal-content">
+                      <div class="terminal-line success">
+                        ✅ Analyse complétée en 2.3s
+                      </div>
+                      <div class="terminal-line warning">
+                        ⚠️ 3 optimisations détectées
+                      </div>
+                      <div class="terminal-line error">
+                        🐛 1 bug potentiel identifié
+                      </div>
+                      <div class="terminal-line info">
+                        💡 5 suggestions d'amélioration
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="tab-content" id="generator">
+              <div class="subagent-demo">
+                <h3>Générateur de Code Avancé</h3>
+                <p>
+                  Créez du code complexe instantanément avec une compréhension
+                  contextuelle parfaite:
+                </p>
+                <ul class="feature-list">
+                  <li>🎯 Génération basée sur les spécifications</li>
+                  <li>🏗️ Architecture et patterns adaptés</li>
+                  <li>🧪 Tests unitaires automatiques</li>
+                  <li>📖 Documentation inline</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="tab-content" id="optimizer">
+              <div class="subagent-demo">
+                <h3>Optimiseur de Performance</h3>
+                <p>Améliorez les performances de votre code automatiquement:</p>
+                <ul class="feature-list">
+                  <li>⚡ Optimisation des algorithmes</li>
+                  <li>💾 Gestion mémoire intelligente</li>
+                  <li>🔄 Refactoring automatique</li>
+                  <li>📊 Métriques de performance</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="tab-content" id="tester">
+              <div class="subagent-demo">
+                <h3>Générateur de Tests</h3>
+                <p>Créez une suite de tests complète automatiquement:</p>
+                <ul class="feature-list">
+                  <li>🧪 Tests unitaires complets</li>
+                  <li>🔄 Tests d'intégration</li>
+                  <li>📊 Couverture de code maximale</li>
+                  <li>🎯 Cas de test edge cases</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Demo Section -->
+    <section id="demo" class="demo">
+      <div class="container">
+        <h2 class="section-title neon-text">Démo Interactive</h2>
+        <div class="demo-container">
+          <div class="demo-controls">
+            <h3>Testez les Subagents</h3>
+            <div class="control-group">
+              <label>Choisissez un Subagent:</label>
+              <select class="demo-select">
+                <option value="analyzer">Code Analyzer</option>
+                <option value="generator">Code Generator</option>
+                <option value="optimizer">Optimizer</option>
+              </select>
+            </div>
+            <div class="control-group">
+              <label>Code d'exemple:</label>
+              <textarea
+                class="demo-textarea"
+                placeholder="// Entrez votre code ici...
+function fibonacci(n) {
+    if (n <= 1) return n;
+    return fibonacci(n-1) + fibonacci(n-2);
+}"
+              ></textarea>
+            </div>
+            <button class="btn btn-primary demo-btn">Analyser avec IA</button>
+          </div>
+
+          <div class="demo-output">
+            <h3>Résultat du Subagent</h3>
+            <div class="output-window">
+              <div class="output-header">
+                <span class="output-status">Ready</span>
+                <span class="output-time">--:--</span>
+              </div>
+              <div class="output-content">
+                <p>
+                  Cliquez sur "Analyser avec IA" pour voir les Subagents en
+                  action...
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats">
+      <div class="container">
+        <div class="stats-grid">
+          <div class="stat-item">
+            <div class="stat-number neon-text" data-target="95">0</div>
+            <div class="stat-label">% Plus Rapide</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-number neon-text" data-target="10">0</div>
+            <div class="stat-label">x Productivité</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-number neon-text" data-target="99">0</div>
+            <div class="stat-label">% Précision</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-number neon-text" data-target="24">0</div>
+            <div class="stat-label">h/24 Disponible</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-content">
+          <div class="footer-logo">
+            <span class="neon-text">VS CODE AI</span>
+          </div>
+          <div class="footer-links">
+            <a href="documentation.html">Documentation</a>
+            <a href="#">API Reference</a>
+            <a href="#">Communauté</a>
+            <a href="#">Support</a>
+          </div>
+          <div class="footer-social">
+            <a href="#" class="social-link">GitHub</a>
+            <a href="#" class="social-link">Twitter</a>
+            <a href="#" class="social-link">Discord</a>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>&copy; 2024 Microsoft Corporation. Tous droits réservés.</p>
+        </div>
+      </div>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>

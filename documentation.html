@@ -1,0 +1,1151 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Documentation complète des Subagents IA de VS Code - API, exemples et guides d'utilisation"
+    />
+    <title>Documentation - VS Code IA Subagents</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Roboto+Mono:wght@300;400;500&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      /* Styles spécifiques à la page documentation */
+      .docs-layout {
+        display: grid;
+        grid-template-columns: 280px 1fr;
+        gap: 3rem;
+        padding-top: 100px;
+        min-height: 100vh;
+      }
+
+      .docs-sidebar {
+        position: sticky;
+        top: 100px;
+        height: fit-content;
+        background: var(--card-bg);
+        border: 1px solid rgba(0, 245, 255, 0.3);
+        border-radius: 16px;
+        padding: 2rem;
+        backdrop-filter: blur(20px);
+      }
+
+      .docs-sidebar h3 {
+        color: var(--neon-blue);
+        font-family: "Orbitron", monospace;
+        font-size: 1.2rem;
+        margin-bottom: 1.5rem;
+        text-shadow: 0 0 10px var(--neon-blue);
+      }
+
+      .docs-nav {
+        list-style: none;
+      }
+
+      .docs-nav li {
+        margin-bottom: 0.75rem;
+      }
+
+      .docs-nav a {
+        color: var(--text-secondary);
+        text-decoration: none;
+        display: block;
+        padding: 0.5rem 1rem;
+        border-radius: 8px;
+        transition: var(--transition-fast);
+        font-size: 0.95rem;
+      }
+
+      .docs-nav a:hover,
+      .docs-nav a.active {
+        color: var(--neon-blue);
+        background: rgba(0, 245, 255, 0.1);
+        box-shadow: 0 0 10px rgba(0, 245, 255, 0.2);
+      }
+
+      .docs-nav .sub-nav {
+        margin-left: 1rem;
+        margin-top: 0.5rem;
+        font-size: 0.85rem;
+      }
+
+      .docs-content {
+        max-width: 900px;
+      }
+
+      .docs-section {
+        background: var(--card-bg);
+        border: 1px solid rgba(0, 245, 255, 0.3);
+        border-radius: 16px;
+        padding: 3rem;
+        margin-bottom: 2rem;
+        backdrop-filter: blur(20px);
+      }
+
+      .docs-section h1 {
+        font-family: "Orbitron", monospace;
+        font-size: 2.5rem;
+        color: var(--neon-blue);
+        margin-bottom: 1rem;
+        text-shadow: 0 0 20px var(--neon-blue);
+      }
+
+      .docs-section h2 {
+        font-family: "Orbitron", monospace;
+        font-size: 2rem;
+        color: var(--neon-purple);
+        margin: 2rem 0 1rem;
+        padding-bottom: 0.5rem;
+        border-bottom: 2px solid rgba(179, 71, 217, 0.3);
+      }
+
+      .docs-section h3 {
+        font-family: "Orbitron", monospace;
+        font-size: 1.5rem;
+        color: var(--neon-green);
+        margin: 1.5rem 0 1rem;
+      }
+
+      .docs-section p {
+        line-height: 1.8;
+        margin-bottom: 1rem;
+        color: var(--text-secondary);
+      }
+
+      .docs-section ul,
+      .docs-section ol {
+        margin: 1rem 0 1rem 2rem;
+        color: var(--text-secondary);
+      }
+
+      .docs-section li {
+        margin-bottom: 0.5rem;
+        line-height: 1.6;
+      }
+
+      .code-block {
+        background: #1e1e1e;
+        border: 1px solid var(--neon-blue);
+        border-radius: 12px;
+        padding: 1.5rem;
+        margin: 1.5rem 0;
+        position: relative;
+        overflow-x: auto;
+      }
+
+      .code-block-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 1rem;
+        padding-bottom: 0.5rem;
+        border-bottom: 1px solid rgba(0, 245, 255, 0.2);
+      }
+
+      .code-block-title {
+        color: var(--neon-blue);
+        font-weight: 600;
+        font-size: 0.9rem;
+      }
+
+      .copy-btn {
+        background: transparent;
+        border: 1px solid var(--neon-blue);
+        color: var(--neon-blue);
+        padding: 0.4rem 1rem;
+        border-radius: 6px;
+        cursor: pointer;
+        font-size: 0.85rem;
+        transition: var(--transition-fast);
+        font-family: "Roboto Mono", monospace;
+      }
+
+      .copy-btn:hover {
+        background: var(--neon-blue);
+        color: var(--primary-bg);
+        box-shadow: 0 0 10px var(--neon-blue);
+      }
+
+      .copy-btn.copied {
+        background: var(--neon-green);
+        border-color: var(--neon-green);
+        color: var(--primary-bg);
+      }
+
+      .code-block pre {
+        margin: 0;
+        font-family: "Roboto Mono", monospace;
+        font-size: 0.9rem;
+        line-height: 1.6;
+        color: var(--text-primary);
+      }
+
+      .api-method {
+        background: rgba(0, 245, 255, 0.1);
+        border-left: 4px solid var(--neon-blue);
+        padding: 1.5rem;
+        margin: 1.5rem 0;
+        border-radius: 8px;
+      }
+
+      .api-method h4 {
+        color: var(--neon-blue);
+        font-family: "Roboto Mono", monospace;
+        margin-bottom: 1rem;
+        font-size: 1.2rem;
+      }
+
+      .api-params {
+        margin-top: 1rem;
+      }
+
+      .api-param {
+        background: rgba(0, 0, 0, 0.3);
+        padding: 0.75rem;
+        margin: 0.5rem 0;
+        border-radius: 6px;
+        border-left: 3px solid var(--neon-purple);
+      }
+
+      .api-param-name {
+        color: var(--neon-green);
+        font-family: "Roboto Mono", monospace;
+        font-weight: 600;
+      }
+
+      .api-param-type {
+        color: var(--neon-orange);
+        font-family: "Roboto Mono", monospace;
+        font-size: 0.85rem;
+        margin-left: 0.5rem;
+      }
+
+      .api-param-desc {
+        color: var(--text-secondary);
+        margin-top: 0.5rem;
+        font-size: 0.95rem;
+      }
+
+      .badge {
+        display: inline-block;
+        padding: 0.3rem 0.8rem;
+        border-radius: 20px;
+        font-size: 0.85rem;
+        font-weight: 600;
+        margin-right: 0.5rem;
+        margin-bottom: 0.5rem;
+      }
+
+      .badge-new {
+        background: var(--gradient-secondary);
+        color: white;
+      }
+
+      .badge-beta {
+        background: var(--gradient-primary);
+        color: white;
+      }
+
+      .badge-required {
+        background: rgba(255, 0, 127, 0.2);
+        color: var(--neon-pink);
+        border: 1px solid var(--neon-pink);
+      }
+
+      .badge-optional {
+        background: rgba(57, 255, 20, 0.2);
+        color: var(--neon-green);
+        border: 1px solid var(--neon-green);
+      }
+
+      .alert {
+        padding: 1.5rem;
+        border-radius: 12px;
+        margin: 1.5rem 0;
+        border-left: 4px solid;
+      }
+
+      .alert-info {
+        background: rgba(0, 245, 255, 0.1);
+        border-color: var(--neon-blue);
+        color: var(--text-secondary);
+      }
+
+      .alert-warning {
+        background: rgba(255, 103, 0, 0.1);
+        border-color: var(--neon-orange);
+        color: var(--text-secondary);
+      }
+
+      .alert-success {
+        background: rgba(57, 255, 20, 0.1);
+        border-color: var(--neon-green);
+        color: var(--text-secondary);
+      }
+
+      .alert-icon {
+        font-size: 1.2rem;
+        margin-right: 0.5rem;
+      }
+
+      .search-box {
+        width: 100%;
+        background: var(--secondary-bg);
+        border: 1px solid rgba(0, 245, 255, 0.3);
+        border-radius: 8px;
+        padding: 0.75rem 1rem;
+        color: var(--text-primary);
+        font-family: "Roboto Mono", monospace;
+        margin-bottom: 2rem;
+        transition: var(--transition-fast);
+      }
+
+      .search-box:focus {
+        outline: none;
+        border-color: var(--neon-blue);
+        box-shadow: 0 0 20px rgba(0, 245, 255, 0.3);
+      }
+
+      .table-container {
+        overflow-x: auto;
+        margin: 1.5rem 0;
+      }
+
+      .docs-table {
+        width: 100%;
+        border-collapse: collapse;
+        background: rgba(0, 0, 0, 0.3);
+        border-radius: 12px;
+        overflow: hidden;
+      }
+
+      .docs-table th {
+        background: rgba(0, 245, 255, 0.1);
+        color: var(--neon-blue);
+        padding: 1rem;
+        text-align: left;
+        font-family: "Orbitron", monospace;
+        border-bottom: 2px solid var(--neon-blue);
+      }
+
+      .docs-table td {
+        padding: 1rem;
+        border-bottom: 1px solid rgba(0, 245, 255, 0.1);
+        color: var(--text-secondary);
+      }
+
+      .docs-table tr:hover {
+        background: rgba(0, 245, 255, 0.05);
+      }
+
+      .inline-code {
+        background: rgba(0, 245, 255, 0.1);
+        color: var(--neon-blue);
+        padding: 0.2rem 0.5rem;
+        border-radius: 4px;
+        font-family: "Roboto Mono", monospace;
+        font-size: 0.9em;
+      }
+
+      @media (max-width: 1024px) {
+        .docs-layout {
+          grid-template-columns: 1fr;
+        }
+
+        .docs-sidebar {
+          position: static;
+          margin-bottom: 2rem;
+        }
+      }
+
+      @media (max-width: 768px) {
+        .docs-section {
+          padding: 2rem 1.5rem;
+        }
+
+        .docs-section h1 {
+          font-size: 2rem;
+        }
+
+        .docs-section h2 {
+          font-size: 1.5rem;
+        }
+
+        .code-block {
+          padding: 1rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="matrix-bg"></div>
+
+    <!-- Header -->
+    <header class="header">
+      <div class="container">
+        <div class="logo">
+          <a href="index.html" style="text-decoration: none; color: inherit">
+            <span class="neon-text">VS CODE</span>
+            <span class="accent">AI</span>
+          </a>
+        </div>
+        <nav class="nav">
+          <a href="index.html#features" class="nav-link">Fonctionnalités</a>
+          <a href="index.html#subagents" class="nav-link">Subagents</a>
+          <a href="documentation.html" class="nav-link active">Documentation</a>
+          <button class="theme-toggle" id="themeToggle">
+            <span class="toggle-icon">🌙</span>
+          </button>
+        </nav>
+        <button class="mobile-menu-btn" id="mobileMenuBtn">☰</button>
+      </div>
+    </header>
+
+    <!-- Documentation Layout -->
+    <div class="container">
+      <div class="docs-layout">
+        <!-- Sidebar Navigation -->
+        <aside class="docs-sidebar">
+          <h3>📖 Navigation</h3>
+          <input
+            type="text"
+            class="search-box"
+            placeholder="Rechercher..."
+            id="searchBox"
+          />
+          <ul class="docs-nav">
+            <li><a href="#introduction" class="active">Introduction</a></li>
+            <li><a href="#getting-started">Getting Started</a></li>
+            <li>
+              <a href="#subagents">Subagents</a>
+              <ul class="sub-nav">
+                <li><a href="#code-analyzer">Code Analyzer</a></li>
+                <li><a href="#code-generator">Code Generator</a></li>
+                <li><a href="#optimizer">Optimizer</a></li>
+                <li><a href="#test-writer">Test Writer</a></li>
+              </ul>
+            </li>
+            <li><a href="#api-reference">API Reference</a></li>
+            <li><a href="#examples">Exemples</a></li>
+            <li><a href="#configuration">Configuration</a></li>
+            <li><a href="#troubleshooting">Dépannage</a></li>
+          </ul>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="docs-content">
+          <!-- Introduction -->
+          <section class="docs-section" id="introduction">
+            <h1>🌟 Introduction</h1>
+            <span class="badge badge-new">Nouveau</span>
+            <span class="badge badge-beta">Beta</span>
+
+            <p>
+              Bienvenue dans la documentation des
+              <strong>Subagents IA de VS Code</strong>. Les Subagents sont des
+              agents d'intelligence artificielle spécialisés qui fonctionnent de
+              manière autonome pour transformer votre expérience de
+              développement.
+            </p>
+
+            <div class="alert alert-info">
+              <span class="alert-icon">ℹ️</span>
+              <strong>Note:</strong> Cette fonctionnalité nécessite VS Code
+              version 1.85+ et une clé API active.
+            </div>
+
+            <h3>Qu'est-ce qu'un Subagent ?</h3>
+            <p>
+              Un Subagent est un agent IA spécialisé capable d'effectuer des
+              tâches complexes de manière autonome. Contrairement aux assistants
+              IA traditionnels, les Subagents :
+            </p>
+            <ul>
+              <li>
+                🎯 Se spécialisent dans un domaine précis (analyse, génération,
+                optimisation, tests)
+              </li>
+              <li>
+                🤖 Fonctionnent de manière autonome avec peu d'intervention
+              </li>
+              <li>🧠 Comprennent le contexte complet de votre projet</li>
+              <li>⚡ Produisent des résultats de qualité production</li>
+              <li>🔄 S'améliorent continuellement grâce au machine learning</li>
+            </ul>
+
+            <h3>Avantages Clés</h3>
+            <div class="table-container">
+              <table class="docs-table">
+                <thead>
+                  <tr>
+                    <th>Avantage</th>
+                    <th>Description</th>
+                    <th>Gain</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>⚡ Performance</td>
+                    <td>Analyse et génération ultra-rapides</td>
+                    <td>95% plus rapide</td>
+                  </tr>
+                  <tr>
+                    <td>🎯 Précision</td>
+                    <td>Détection de bugs et suggestions pertinentes</td>
+                    <td>99% de précision</td>
+                  </tr>
+                  <tr>
+                    <td>🚀 Productivité</td>
+                    <td>Automatisation des tâches répétitives</td>
+                    <td>10x plus productif</td>
+                  </tr>
+                  <tr>
+                    <td>🧠 Intelligence</td>
+                    <td>Compréhension contextuelle profonde</td>
+                    <td>Contexte illimité</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- Getting Started -->
+          <section class="docs-section" id="getting-started">
+            <h1>🚀 Getting Started</h1>
+
+            <h2>Installation</h2>
+            <p>Pour commencer à utiliser les Subagents, suivez ces étapes :</p>
+
+            <h3>1. Installation de l'Extension</h3>
+            <div class="code-block">
+              <div class="code-block-header">
+                <span class="code-block-title">Terminal</span>
+                <button class="copy-btn" onclick="copyCode(this)">
+                  Copier
+                </button>
+              </div>
+              <pre><code># Installer via VS Code CLI
+code --install-extension vscode-ai-subagents
+
+# Ou via le marketplace
+# Extensions > Rechercher "VS Code AI Subagents"</code></pre>
+            </div>
+
+            <h3>2. Configuration Initiale</h3>
+            <div class="code-block">
+              <div class="code-block-header">
+                <span class="code-block-title">settings.json</span>
+                <button class="copy-btn" onclick="copyCode(this)">
+                  Copier
+                </button>
+              </div>
+              <pre><code>{
+  "aiSubagents.enabled": true,
+  "aiSubagents.apiKey": "votre-clé-api",
+  "aiSubagents.model": "gpt-4",
+  "aiSubagents.autoAnalyze": true,
+  "aiSubagents.language": "fr"
+}</code></pre>
+            </div>
+
+            <h3>3. Premier Subagent</h3>
+            <div class="code-block">
+              <div class="code-block-header">
+                <span class="code-block-title">TypeScript</span>
+                <button class="copy-btn" onclick="copyCode(this)">
+                  Copier
+                </button>
+              </div>
+              <pre><code>import { Subagent } from '@vscode/ai';
+
+// Créer un Subagent Analyzer
+const analyzer = new Subagent({
+  name: 'CodeAnalyzer',
+  capability: 'analysis',
+  model: 'gpt-4'
+});
+
+// Analyser du code
+const results = await analyzer.analyze(sourceCode);
+console.log(results.suggestions);</code></pre>
+            </div>
+
+            <div class="alert alert-success">
+              <span class="alert-icon">✅</span>
+              <strong>Félicitations !</strong> Vous êtes prêt à utiliser les
+              Subagents.
+            </div>
+          </section>
+
+          <!-- Code Analyzer -->
+          <section class="docs-section" id="code-analyzer">
+            <h1>🔍 Code Analyzer</h1>
+
+            <p>
+              Le <strong>Code Analyzer</strong> examine votre code en profondeur
+              pour détecter les bugs, vulnérabilités et opportunités
+              d'optimisation.
+            </p>
+
+            <h2>Fonctionnalités</h2>
+            <ul>
+              <li>🐛 Détection automatique de bugs et erreurs logiques</li>
+              <li>🔒 Analyse de sécurité et détection de vulnérabilités</li>
+              <li>⚡ Suggestions d'optimisation des performances</li>
+              <li>
+                📊 Métriques de qualité du code (complexité, maintenabilité)
+              </li>
+              <li>🎯 Identification des code smells et anti-patterns</li>
+            </ul>
+
+            <h2>API Reference</h2>
+
+            <div class="api-method">
+              <h4>analyzer.analyze(code, options)</h4>
+              <p>Analyse un bloc de code et retourne des suggestions.</p>
+
+              <div class="api-params">
+                <div class="api-param">
+                  <span class="api-param-name">code</span>
+                  <span class="api-param-type">string</span>
+                  <span class="badge badge-required">required</span>
+                  <p class="api-param-desc">Le code source à analyser</p>
+                </div>
+                <div class="api-param">
+                  <span class="api-param-name">options</span>
+                  <span class="api-param-type">AnalyzeOptions</span>
+                  <span class="badge badge-optional">optional</span>
+                  <p class="api-param-desc">
+                    Options de configuration pour l'analyse
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <h3>Exemple d'utilisation</h3>
+            <div class="code-block">
+              <div class="code-block-header">
+                <span class="code-block-title">JavaScript</span>
+                <button class="copy-btn" onclick="copyCode(this)">
+                  Copier
+                </button>
+              </div>
+              <pre><code>import { CodeAnalyzer } from '@vscode/ai';
+
+const analyzer = new CodeAnalyzer({
+  language: 'typescript',
+  strictMode: true,
+  securityScan: true
+});
+
+const code = `
+function fibonacci(n) {
+  if (n <= 1) return n;
+  return fibonacci(n-1) + fibonacci(n-2);
+}
+`;
+
+const results = await analyzer.analyze(code, {
+  includeMetrics: true,
+  suggestOptimizations: true
+});
+
+console.log('Bugs détectés:', results.bugs);
+console.log('Optimisations:', results.optimizations);
+console.log('Métriques:', results.metrics);</code></pre>
+            </div>
+
+            <h3>Résultat de l'analyse</h3>
+            <div class="code-block">
+              <div class="code-block-header">
+                <span class="code-block-title">Résultat JSON</span>
+                <button class="copy-btn" onclick="copyCode(this)">
+                  Copier
+                </button>
+              </div>
+              <pre><code>{
+  "bugs": [],
+  "warnings": [
+    {
+      "line": 3,
+      "type": "performance",
+      "message": "Fonction récursive inefficace",
+      "severity": "medium"
+    }
+  ],
+  "optimizations": [
+    {
+      "type": "algorithm",
+      "suggestion": "Utiliser mémorisation",
+      "impact": "high",
+      "code": "const memo = {}; // Code optimisé..."
+    }
+  ],
+  "metrics": {
+    "complexity": 5,
+    "maintainability": 85,
+    "performance": "medium"
+  }
+}</code></pre>
+            </div>
+
+            <div class="alert alert-warning">
+              <span class="alert-icon">⚠️</span>
+              <strong>Attention:</strong> L'analyse de fichiers volumineux
+              (>5000 lignes) peut prendre plusieurs secondes.
+            </div>
+          </section>
+
+          <!-- Code Generator -->
+          <section class="docs-section" id="code-generator">
+            <h1>🤖 Code Generator</h1>
+
+            <p>
+              Le <strong>Code Generator</strong> crée du code de qualité
+              production basé sur vos spécifications en langage naturel.
+            </p>
+
+            <h2>Capacités</h2>
+            <ul>
+              <li>📝 Génération de code à partir de descriptions textuelles</li>
+              <li>🏗️ Respect des patterns et architecture du projet</li>
+              <li>🧪 Création automatique de tests unitaires</li>
+              <li>📚 Documentation inline et commentaires</li>
+              <li>🎨 Adaptation au style de code existant</li>
+            </ul>
+
+            <h2>Utilisation</h2>
+            <div class="code-block">
+              <div class="code-block-header">
+                <span class="code-block-title">TypeScript</span>
+                <button class="copy-btn" onclick="copyCode(this)">
+                  Copier
+                </button>
+              </div>
+              <pre><code>import { CodeGenerator } from '@vscode/ai';
+
+const generator = new CodeGenerator({
+  language: 'typescript',
+  framework: 'react',
+  testingLibrary: 'jest',
+  documentation: true
+});
+
+// Générer un composant
+const result = await generator.create(
+  "Crée un composant React de formulaire de connexion avec validation"
+);
+
+console.log('Code:', result.code);
+console.log('Tests:', result.tests);
+console.log('Documentation:', result.documentation);</code></pre>
+            </div>
+
+            <h3>Options Avancées</h3>
+            <div class="code-block">
+              <div class="code-block-header">
+                <span class="code-block-title">Configuration avancée</span>
+                <button class="copy-btn" onclick="copyCode(this)">
+                  Copier
+                </button>
+              </div>
+              <pre><code>const generator = new CodeGenerator({
+  language: 'typescript',
+  framework: 'react',
+  style: {
+    quotes: 'single',
+    semicolons: true,
+    indentation: 2,
+    naming: 'camelCase'
+  },
+  patterns: ['functional', 'hooks'],
+  testing: {
+    framework: 'jest',
+    coverage: 'high',
+    includeEdgeCases: true
+  },
+  documentation: {
+    format: 'jsdoc',
+    includeExamples: true
+  }
+});</code></pre>
+            </div>
+          </section>
+
+          <!-- Optimizer -->
+          <section class="docs-section" id="optimizer">
+            <h1>⚡ Optimizer</h1>
+
+            <p>
+              L'<strong>Optimizer</strong> améliore automatiquement les
+              performances de votre code en appliquant des optimisations
+              intelligentes.
+            </p>
+
+            <h2>Types d'optimisation</h2>
+            <ul>
+              <li>🔄 Refactoring automatique du code</li>
+              <li>💾 Optimisation de la gestion mémoire</li>
+              <li>⚡ Amélioration des algorithmes</li>
+              <li>📊 Réduction de la complexité</li>
+              <li>🎯 Élimination du code mort</li>
+            </ul>
+
+            <h2>Exemple</h2>
+            <div class="code-block">
+              <div class="code-block-header">
+                <span class="code-block-title">Optimisation</span>
+                <button class="copy-btn" onclick="copyCode(this)">
+                  Copier
+                </button>
+              </div>
+              <pre><code>import { Optimizer } from '@vscode/ai';
+
+const optimizer = new Optimizer({
+  target: 'performance',
+  level: 'aggressive'
+});
+
+const optimized = await optimizer.optimize(sourceCode);
+
+console.log('Gain performance:', optimized.metrics.improvement);
+console.log('Code optimisé:', optimized.code);</code></pre>
+            </div>
+          </section>
+
+          <!-- Test Writer -->
+          <section class="docs-section" id="test-writer">
+            <h1>🧪 Test Writer</h1>
+
+            <p>
+              Le <strong>Test Writer</strong> génère automatiquement une suite
+              complète de tests pour votre code.
+            </p>
+
+            <h2>Fonctionnalités</h2>
+            <ul>
+              <li>🎯 Tests unitaires complets</li>
+              <li>🔄 Tests d'intégration</li>
+              <li>📊 Couverture de code maximale</li>
+              <li>🧪 Cas de test edge cases</li>
+              <li>🐛 Tests de régression</li>
+            </ul>
+
+            <h2>Exemple</h2>
+            <div class="code-block">
+              <div class="code-block-header">
+                <span class="code-block-title">Génération de tests</span>
+                <button class="copy-btn" onclick="copyCode(this)">
+                  Copier
+                </button>
+              </div>
+              <pre><code>import { TestWriter } from '@vscode/ai';
+
+const testWriter = new TestWriter({
+  framework: 'jest',
+  coverage: 'comprehensive'
+});
+
+const tests = await testWriter.generate(myFunction);
+
+console.log('Tests générés:', tests.count);
+console.log('Couverture:', tests.coverage);</code></pre>
+            </div>
+          </section>
+
+          <!-- API Reference -->
+          <section class="docs-section" id="api-reference">
+            <h1>📚 API Reference</h1>
+
+            <h2>Types de base</h2>
+            <div class="code-block">
+              <div class="code-block-header">
+                <span class="code-block-title">TypeScript Interfaces</span>
+                <button class="copy-btn" onclick="copyCode(this)">
+                  Copier
+                </button>
+              </div>
+              <pre><code>interface Subagent {
+  name: string;
+  capability: 'analysis' | 'generation' | 'optimization' | 'testing';
+  model: 'gpt-4' | 'claude-3' | 'codex';
+  context: WorkspaceContext;
+  
+  analyze(code: string): Promise&lt;AnalysisResult&gt;;
+  generate(spec: string): Promise&lt;CodeResult&gt;;
+  optimize(target: OptimizationTarget): Promise&lt;OptimizedCode&gt;;
+  test(codebase: Codebase): Promise&lt;TestSuite&gt;;
+}
+
+interface AnalysisResult {
+  bugs: Bug[];
+  warnings: Warning[];
+  optimizations: Optimization[];
+  metrics: CodeMetrics;
+}
+
+interface CodeResult {
+  code: string;
+  tests: string;
+  documentation: string;
+  metadata: Metadata;
+}</code></pre>
+            </div>
+          </section>
+
+          <!-- Examples -->
+          <section class="docs-section" id="examples">
+            <h1>💡 Exemples Pratiques</h1>
+
+            <h2>Workflow Complet</h2>
+            <div class="code-block">
+              <div class="code-block-header">
+                <span class="code-block-title"
+                  >Workflow d'analyse et optimisation</span
+                >
+                <button class="copy-btn" onclick="copyCode(this)">
+                  Copier
+                </button>
+              </div>
+              <pre><code>import { CodeAnalyzer, Optimizer, TestWriter } from '@vscode/ai';
+
+async function improveCode(sourceCode) {
+  // 1. Analyser le code
+  const analyzer = new CodeAnalyzer();
+  const analysis = await analyzer.analyze(sourceCode);
+  
+  console.log('📊 Bugs détectés:', analysis.bugs.length);
+  
+  // 2. Optimiser si nécessaire
+  if (analysis.optimizations.length > 0) {
+    const optimizer = new Optimizer();
+    const optimized = await optimizer.optimize(sourceCode);
+    sourceCode = optimized.code;
+    console.log('⚡ Performance améliorée de', optimized.improvement);
+  }
+  
+  // 3. Générer les tests
+  const testWriter = new TestWriter();
+  const tests = await testWriter.generate(sourceCode);
+  console.log('🧪 Tests générés:', tests.count);
+  
+  return {
+    code: sourceCode,
+    tests: tests.code,
+    metrics: analysis.metrics
+  };
+}
+
+// Utilisation
+const result = await improveCode(myCode);</code></pre>
+            </div>
+          </section>
+
+          <!-- Configuration -->
+          <section class="docs-section" id="configuration">
+            <h1>⚙️ Configuration</h1>
+
+            <h2>Configuration globale</h2>
+            <p>
+              Configurez les Subagents via
+              <span class="inline-code">settings.json</span> :
+            </p>
+
+            <div class="code-block">
+              <div class="code-block-header">
+                <span class="code-block-title">settings.json</span>
+                <button class="copy-btn" onclick="copyCode(this)">
+                  Copier
+                </button>
+              </div>
+              <pre><code>{
+  "aiSubagents.enabled": true,
+  "aiSubagents.apiKey": "your-api-key",
+  "aiSubagents.model": "gpt-4",
+  "aiSubagents.autoAnalyze": true,
+  "aiSubagents.autoSave": true,
+  "aiSubagents.language": "fr",
+  "aiSubagents.suggestions": {
+    "showInline": true,
+    "autoApply": false,
+    "confirmBeforeChange": true
+  },
+  "aiSubagents.performance": {
+    "maxFileSize": 5000,
+    "timeout": 30000,
+    "cache": true
+  }
+}</code></pre>
+            </div>
+          </section>
+
+          <!-- Troubleshooting -->
+          <section class="docs-section" id="troubleshooting">
+            <h1>🔧 Dépannage</h1>
+
+            <h2>Problèmes courants</h2>
+
+            <h3>1. Subagent ne répond pas</h3>
+            <div class="alert alert-info">
+              <span class="alert-icon">💡</span>
+              Vérifiez votre connexion internet et votre clé API. Consultez les
+              logs via
+              <span class="inline-code">Developer: Toggle Developer Tools</span
+              >.
+            </div>
+
+            <h3>2. Performances lentes</h3>
+            <ul>
+              <li>Réduisez la taille des fichiers analysés</li>
+              <li>Activez le cache dans les settings</li>
+              <li>Utilisez un modèle plus rapide (GPT-3.5 au lieu de GPT-4)</li>
+            </ul>
+
+            <h3>3. Erreur d'API</h3>
+            <div class="code-block">
+              <div class="code-block-header">
+                <span class="code-block-title">Diagnostic</span>
+                <button class="copy-btn" onclick="copyCode(this)">
+                  Copier
+                </button>
+              </div>
+              <pre><code>// Vérifier la configuration
+import { DiagnosticTool } from '@vscode/ai';
+
+const diagnostic = new DiagnosticTool();
+await diagnostic.checkConfiguration();
+await diagnostic.testConnection();
+
+console.log('Status:', diagnostic.status);</code></pre>
+            </div>
+
+            <h2>Support</h2>
+            <p>
+              Pour obtenir de l'aide, consultez notre
+              <a href="#" style="color: var(--neon-blue)"
+                >forum communautaire</a
+              >
+              ou
+              <a href="#" style="color: var(--neon-blue)"
+                >contactez le support</a
+              >.
+            </p>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-content">
+          <div class="footer-logo">
+            <span class="neon-text">VS CODE AI</span>
+          </div>
+          <div class="footer-links">
+            <a href="index.html">Accueil</a>
+            <a href="documentation.html">Documentation</a>
+            <a href="#">API Reference</a>
+            <a href="#">Communauté</a>
+            <a href="#">Support</a>
+          </div>
+          <div class="footer-social">
+            <a href="#" class="social-link">GitHub</a>
+            <a href="#" class="social-link">Twitter</a>
+            <a href="#" class="social-link">Discord</a>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>&copy; 2024 Microsoft Corporation. Tous droits réservés.</p>
+        </div>
+      </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+      // Fonction de copie pour les code blocks
+      function copyCode(button) {
+        const codeBlock = button.closest(".code-block");
+        const code = codeBlock.querySelector("pre code").textContent;
+
+        navigator.clipboard.writeText(code).then(() => {
+          button.textContent = "✓ Copié !";
+          button.classList.add("copied");
+
+          setTimeout(() => {
+            button.textContent = "Copier";
+            button.classList.remove("copied");
+          }, 2000);
+        });
+      }
+
+      // Navigation smooth scroll
+      document.querySelectorAll(".docs-nav a").forEach((link) => {
+        link.addEventListener("click", (e) => {
+          e.preventDefault();
+          const targetId = link.getAttribute("href");
+          const targetElement = document.querySelector(targetId);
+
+          if (targetElement) {
+            targetElement.scrollIntoView({
+              behavior: "smooth",
+              block: "start",
+            });
+
+            // Update active link
+            document
+              .querySelectorAll(".docs-nav a")
+              .forEach((l) => l.classList.remove("active"));
+            link.classList.add("active");
+          }
+        });
+      });
+
+      // Search functionality
+      const searchBox = document.getElementById("searchBox");
+      searchBox.addEventListener("input", (e) => {
+        const searchTerm = e.target.value.toLowerCase();
+        const sections = document.querySelectorAll(".docs-section");
+
+        sections.forEach((section) => {
+          const text = section.textContent.toLowerCase();
+          if (text.includes(searchTerm)) {
+            section.style.display = "block";
+          } else {
+            section.style.display = searchTerm ? "none" : "block";
+          }
+        });
+      });
+
+      // Highlight current section on scroll
+      const observerOptions = {
+        threshold: 0.5,
+        rootMargin: "-100px 0px -50% 0px",
+      };
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const id = entry.target.getAttribute("id");
+            document.querySelectorAll(".docs-nav a").forEach((link) => {
+              link.classList.remove("active");
+              if (link.getAttribute("href") === `#${id}`) {
+                link.classList.add("active");
+              }
+            });
+          }
+        });
+      }, observerOptions);
+
+      document.querySelectorAll(".docs-section").forEach((section) => {
+        observer.observe(section);
+      });
+    </script>
+  </body>
+</html>
